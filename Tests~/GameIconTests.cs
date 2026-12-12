@@ -10,6 +10,33 @@ using Object = UnityEngine.Object;
 public class GameIconTests
 {
     private const string Folder = "Assets/Sprites/Icon/";
+    [Test]
+    public void GI04_WindowSources()
+    {
+        var window = ScriptableObject.CreateInstance<GameIconWindow>();
+        var art = Art();
+        var path = Path.Combine(Application.temporaryCachePath, "GameIconTest.png");
+        File.WriteAllBytes(path, art.EncodeToPNG());
+        try
+        {
+            window.SelectFile(path);
+            window.CreateIcons(GameIconSettings.Default);
+            var source = AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "512.png");
+            Assert.IsFalse(source.isReadable);
+            window.SelectAsset(source);
+            window.CreateIcons(GameIconSettings.Adaptive);
+            var result = new Texture2D(2, 2);
+            result.LoadImage(File.ReadAllBytes(Folder + "Adaptive/432.png"));
+            Assert.AreEqual(.5f, result.GetPixel(216, 216).r, .03f);
+            Object.DestroyImmediate(result);
+        }
+        finally
+        {
+            Object.DestroyImmediate(window);
+            Object.DestroyImmediate(art);
+        }
+    }
+
 
     private static Texture2D Art(int height = 128)
     {
