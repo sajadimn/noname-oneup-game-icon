@@ -4,10 +4,10 @@ Create and assign launcher icons from one square image. The package adds **OneUp
 
 ## Install
 
-Use Unity 6 with Android and iOS Build Support. Tested in 6000.2.13f1. In Window → Package Manager, choose **Install package from tarball** and select the [v1.0.0 archive](https://github.com/sajadimn/noname-oneup-game-icon/releases/download/v1.0.0/noname-oneup-game-icon-1.0.0.tgz). Alternatively, use **Install package from git URL** with this address.
+Use Unity 6 with Android and iOS Build Support. Tested in 6000.2.13f1. In Window → Package Manager, choose **Install package from tarball** and select the [v1.0.1 archive](https://github.com/sajadimn/noname-oneup-game-icon/releases/download/v1.0.1/noname-oneup-game-icon-1.0.1.tgz). Alternatively, use **Install package from git URL** with this address.
 
 ```
-https://github.com/sajadimn/noname-oneup-game-icon.git#v1.0.0
+https://github.com/sajadimn/noname-oneup-game-icon.git#v1.0.1
 ```
 
 ## Create icons
@@ -25,12 +25,9 @@ Android adaptive exports go in `Assets/Sprites/Icon/Adaptive`. The artwork fills
 
 The Editor-only assembly is `Noname.OneUp.GameIcon.Editor`. The public entry point is `GameIconGenerator.Create(readableTexture, GameIconSettings.All)`. The window loads PNG and JPEG files directly to avoid altering source import settings.
 
-Run these EditMode tests only in a disposable Unity project with both mobile modules and Unity Test Framework installed. Copy the contents of `Tests~` to `Assets/Editor`. The tests write icons and Player Settings in that project.
+## 1.0.1
 
-- 🟢 GI01_AssignAndReplace checks dimensions, assignments, mirrored margins, opacity, GUID preservation and replacement.
-- 🟢 GI02_RejectRectangle checks source validation.
-- 🟢 GI03_DefaultOnly checks selective generation.
-- 🟢 GI04_WindowSources checks external files and non-readable Unity textures.
+The package contains only the Editor tool, its metadata, license and documentation. Icon generation is unchanged.
 
 ## 1.0.0
 
