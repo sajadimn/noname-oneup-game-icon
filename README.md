@@ -4,10 +4,10 @@ Create and assign launcher icons from one square image. The package adds **OneUp
 
 ## Install
 
-Use Unity 6 with Android and iOS Build Support. Tested in 6000.2.13f1. In Window → Package Manager, choose **Install package from tarball** and select the [v1.0.1 archive](https://github.com/sajadimn/noname-oneup-game-icon/releases/download/v1.0.1/noname-oneup-game-icon-1.0.1.tgz). Alternatively, use **Install package from git URL** with this address.
+Use Unity 6 with Android and iOS Build Support. Tested in 6000.2.13f1. In Window → Package Manager, choose **Install package from tarball** and select the [v1.0.0 archive](https://github.com/sajadimn/noname-oneup-game-icon/releases/download/v1.0.0/noname-oneup-game-icon-1.0.0.tgz). Alternatively, use **Install package from git URL** with this address.
 
 ```
-https://github.com/sajadimn/noname-oneup-game-icon.git#v1.0.1
+https://github.com/sajadimn/noname-oneup-game-icon.git#v1.0.0
 ```
 
 ## Create icons
@@ -24,10 +24,6 @@ Android adaptive exports go in `Assets/Sprites/Icon/Adaptive`. The artwork fills
 ## Development
 
 The Editor-only assembly is `Noname.OneUp.GameIcon.Editor`. The public entry point is `GameIconGenerator.Create(readableTexture, GameIconSettings.All)`. The window loads PNG and JPEG files directly to avoid altering source import settings.
-
-## 1.0.1
-
-The package contains only the Editor tool, its metadata, license and documentation. Icon generation is unchanged.
 
 ## 1.0.0
 
