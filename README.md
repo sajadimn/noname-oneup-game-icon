@@ -17,9 +17,9 @@ https://github.com/sajadimn/noname-oneup-game-icon.git#v1.0.0
 3. Select the icon groups to update. All five are selected by default.
 4. Click **Create Icon**. Check the previews in **Edit → Project Settings → Player**.
 
-Keep your master artwork outside the output directory. The tool overwrites matching numeric files in `Assets/Sprites/Icon` while preserving existing asset GUIDs. The default uses `512.png`. Legacy and round share numeric files, so changing either updates artwork used by both. The tool reads sizes from Unity. The mobile slots in the tested Editor use 26 unique PNGs in total, including iOS marketing artwork. Square outputs use RGB.
+Keep your master artwork outside the output directory. The tool overwrites matching numeric files in `Assets/Sprites/Icon` while preserving existing asset GUIDs. The default uses `512.png`. Legacy and round share numeric files, so changing either updates artwork used by both. The tool reads sizes from Unity. The mobile slots in the tested Editor use 26 unique PNGs in total, including iOS marketing artwork. Square outputs use RGB and Lanczos3 resampling. Existing texture import settings are preserved. New sprite imports enable Alpha Is Transparency.
 
-Android adaptive exports go in `Assets/Sprites/Icon/Adaptive`. The artwork fills the central 72/108 of each dimension. Mirrored edges extend to the canvas boundary. Both layers use the same opaque texture. The launcher applies its own mask.
+Selecting Android adaptive always generates and reads back `1024.png`, even with iOS disabled. Keep the master artwork outside this output folder. Android adaptive exports go in `Assets/Sprites/Icon/Adaptive`. The artwork fills the central 72/108 of each dimension. Mirrored edges extend to the canvas boundary. Both layers use the same opaque texture. The launcher applies its own mask.
 
 ## Development
 
