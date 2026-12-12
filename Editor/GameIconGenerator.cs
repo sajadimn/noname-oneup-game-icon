@@ -12,6 +12,8 @@ public static class GameIconGenerator
 {
     public const string Folder = "Assets/Sprites/Icon";
 
+    private const int MasterSize = 1024;
+
     public static void Create(Texture2D source, GameIconSettings choices)
     {
         if (source == null || source.width != source.height)
@@ -45,15 +47,17 @@ public static class GameIconGenerator
 
         int width = source.width;
         var pixels = source.GetPixels();
+        Color[] master = null;
         var outputs = new Dictionary<string, Texture2D>();
         Texture2D Export(int size, bool adaptive)
         {
             string path = adaptive ? $"{Folder}/Adaptive/{size}.png" : $"{Folder}/{size}.png";
             if (outputs.TryGetValue(path, out var existing))
                 return existing;
+            bool newAsset = !File.Exists(path + ".meta");
             var colors = adaptive
-                ? AdaptiveIconGenerator.Generate(pixels, width, size)
-                : AdaptiveIconGenerator.Downscale(pixels, width, width, size);
+                ? AdaptiveIconGenerator.Generate(master, MasterSize, size)
+                : LanczosResampler.Resize(pixels, width, size);
             var output = new Texture2D(size, size, adaptive ? TextureFormat.RGBA32 : TextureFormat.RGB24, false);
             try
             {
@@ -67,20 +71,40 @@ public static class GameIconGenerator
                 Object.DestroyImmediate(output);
             }
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
-            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-            importer.textureType = TextureImporterType.Sprite;
-            importer.spriteImportMode = SpriteImportMode.Single;
-            importer.mipmapEnabled = false;
-            importer.npotScale = TextureImporterNPOTScale.None;
-            importer.wrapMode = TextureWrapMode.Clamp;
-            importer.alphaIsTransparency = adaptive;
-            importer.maxTextureSize = Math.Max(importer.maxTextureSize, size);
-            importer.SaveAndReimport();
+            if (newAsset)
+            {
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.mipmapEnabled = false;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.alphaIsTransparency = true;
+                importer.maxTextureSize = Math.Max(importer.maxTextureSize, size);
+                importer.SaveAndReimport();
+            }
             var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             if (!texture || texture.width != size || texture.height != size)
                 throw new InvalidOperationException($"Check texture import overrides for {path}.");
             outputs.Add(path, texture);
             return texture;
+        }
+
+        if (choices.HasFlag(GameIconSettings.Adaptive))
+        {
+            Export(MasterSize, false);
+            var image = new Texture2D(2, 2, TextureFormat.RGB24, false);
+            try
+            {
+                if (!image.LoadImage(File.ReadAllBytes($"{Folder}/{MasterSize}.png")) ||
+                    image.width != MasterSize || image.height != MasterSize)
+                    throw new InvalidOperationException("Cannot read the 1024.png adaptive icon source.");
+                master = image.GetPixels();
+            }
+            finally
+            {
+                Object.DestroyImmediate(image);
+            }
         }
 
         var fallback = choices.HasFlag(GameIconSettings.Default) ? Export(512, false) : null;
