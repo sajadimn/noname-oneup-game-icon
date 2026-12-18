@@ -19,11 +19,11 @@ https://github.com/sajadimn/noname-oneup-game-icon.git#v1.0.0
 
 Keep your master artwork outside the output directory. The tool overwrites matching numeric files in `Assets/Sprites/Icon` while preserving existing asset GUIDs. The default uses `512.png`. The tool reads sizes from Unity. Square outputs use RGB and Lanczos3 resampling. Existing texture import settings are preserved. New sprite imports enable Alpha Is Transparency.
 
-Selecting Android adaptive always generates and reads back `1024.png`, even with iOS disabled. Keep the master artwork outside this output folder. Android adaptive exports go in `Assets/Sprites/Icon/Adaptive`. The artwork fills the central 72/108 of each dimension. Mirrored edges extend to the canvas boundary. Both layers use the same opaque texture. The launcher applies its own mask.
+Selecting Android adaptive always generates and reads back `1024.png`, even with iOS disabled. Keep the master artwork outside this output folder. Android adaptive exports go in `Assets/Sprites/Icon/Adaptive`. The artwork fills the central 72/108 of each dimension. Mirrored edges extend to the canvas boundary. The background and foreground layers use the same opaque texture; the monochrome (themed icon) layer Unity 6.7 adds is left empty. The launcher applies its own mask.
 
 ## 2.0.0 Unity 6.7: Android adaptive only
 
-Unity 6.7 removed the Android legacy and round icon kinds; Android icons are adaptive only. The legacy and round options are removed from the window and from `GameIconSettings` (the remaining flag values are unchanged). On an older Unity, the legacy and round slots in Player Settings are left as they are.
+Unity 6.7 removed the Android legacy and round icon kinds; Android icons are adaptive only. The legacy and round options are removed from the window and from `GameIconSettings` (the remaining flag values are unchanged). On an older Unity, the legacy and round slots in Player Settings are left as they are. Unity 6.7 also adds a third, monochrome layer to each adaptive icon; the tool fills only the background and foreground layers and clears the monochrome one, so the full-color art never becomes a themed icon.
 
 ## Development
 

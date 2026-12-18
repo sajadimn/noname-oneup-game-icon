@@ -13,6 +13,7 @@ public static class GameIconGenerator
     public const string Folder = "Assets/Sprites/Icon";
 
     private const int MasterSize = 1024;
+    private const int AdaptiveArtLayers = 2;
 
     public static void Create(Texture2D source, GameIconSettings choices)
     {
@@ -106,7 +107,8 @@ public static class GameIconGenerator
         var fallback = choices.HasFlag(GameIconSettings.Default) ? Export(512, false) : null;
         foreach (var plan in plans)
             foreach (var slot in plan.slots)
-                slot.SetTextures(Enumerable.Repeat(Export(slot.width, plan.adaptive), slot.maxLayerCount).ToArray());
+                var texture = Export(slot.width, plan.adaptive);
+                slot.SetTextures(Enumerable.Range(0, slot.maxLayerCount).Select(layer => !plan.adaptive || layer < AdaptiveArtLayers ? texture : null).ToArray());
 
         if (fallback)
             PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { fallback }, IconKind.Application);
