@@ -107,8 +107,7 @@ public static class GameIconGenerator
         var fallback = choices.HasFlag(GameIconSettings.Default) ? Export(512, false) : null;
         foreach (var plan in plans)
             foreach (var slot in plan.slots)
-                var texture = Export(slot.width, plan.adaptive);
-                slot.SetTextures(Enumerable.Range(0, slot.maxLayerCount).Select(layer => !plan.adaptive || layer < AdaptiveArtLayers ? texture : null).ToArray());
+                slot.SetTextures(Enumerable.Repeat(Export(slot.width, plan.adaptive), slot.maxLayerCount).Select((texture, layer) => !plan.adaptive || layer < AdaptiveArtLayers ? texture : null).ToArray());
 
         if (fallback)
             PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { fallback }, IconKind.Application);
