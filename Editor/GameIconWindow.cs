@@ -120,11 +120,9 @@ public sealed class GameIconWindow : EditorWindow
         EditorGUILayout.Space(8);
         EditorGUILayout.LabelField("Create and assign", EditorStyles.boldLabel);
         Toggle("Default icon", GameIconSettings.Default);
-        Toggle("Android legacy", GameIconSettings.Legacy);
-        Toggle("Android round", GameIconSettings.Round);
         Toggle("Android adaptive", GameIconSettings.Adaptive);
         Toggle("iOS", GameIconSettings.iOS);
-        EditorGUILayout.HelpBox($"Replaces matching files in {GameIconGenerator.Folder}. Legacy and round share files. Adaptive also writes 1024.png.", MessageType.Info);
+        EditorGUILayout.HelpBox($"Replaces matching files in {GameIconGenerator.Folder}. Adaptive also writes 1024.png.", MessageType.Info);
         using (new EditorGUI.DisabledScope(!preview || choices == 0))
         {
             if (GUILayout.Button("Create Icon", GUILayout.Height(32)))
