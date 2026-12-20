@@ -30,10 +30,12 @@ public static class GameIconGenerator
             plans.Add((target, kind, slots, adaptive));
         }
 
+#if !UNITY_6000_7_OR_NEWER
         if (choices.HasFlag(GameIconSettings.Legacy))
             Include(NamedBuildTarget.Android, AndroidPlatformIconKind.Legacy);
         if (choices.HasFlag(GameIconSettings.Round))
             Include(NamedBuildTarget.Android, AndroidPlatformIconKind.Round);
+#endif
         if (choices.HasFlag(GameIconSettings.Adaptive))
             Include(NamedBuildTarget.Android, AndroidPlatformIconKind.Adaptive, true);
         if (choices.HasFlag(GameIconSettings.iOS))
