@@ -28,3 +28,7 @@ The Editor-only assembly is `Noname.OneUp.GameIcon.Editor`. The public entry poi
 ## 1.0.0
 
 First release with the Editor window and default, legacy, round, adaptive and iOS icon generation.
+
+## 1.0.1 Unity 6000.7 compatibility
+
+Unity 6000.7 removed the Android Legacy and Round icon kinds; only Adaptive remains. From 6000.7 on, the window hides the legacy and round toggles and the generator skips them. Older Unity versions keep all options, so one package version works on both.
